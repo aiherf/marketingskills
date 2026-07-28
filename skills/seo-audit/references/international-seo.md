@@ -1,6 +1,81 @@
-# International SEO: Evidence & Sources
+# International SEO Audit
 
-Detailed evidence backing the International SEO & Localization section of the SEO Audit skill. Organized by topic with source URLs and key quotes.
+Use this reference when the site serves multiple languages or regions. It combines the actionable audit checklist with supporting evidence and source URLs.
+
+## Contents
+
+- Audit checklist
+- Hreflang evidence
+- Canonicalization and i18n evidence
+- International sitemap evidence
+- URL structure evidence
+- Content quality evidence
+
+## Audit Checklist
+
+### Hreflang
+
+Google supports three equivalent placement methods: HTML `<link>` elements in `<head>`, HTTP `Link` headers, and XML sitemap `<xhtml:link>` elements. When multiple methods are used, require them to agree. For 10 or more locales, prefer sitemap-based annotations to avoid page weight and per-request cost.
+
+Check for:
+
+- A self-referencing entry on every page.
+- Reciprocal links: if A points to B, B must point back to A.
+- Valid ISO 639-1 language plus optional ISO 3166-1 Alpha 2 region codes, such as `en` or `en-GB`, never `en-UK`.
+- An `x-default` entry pointing to a fallback page, language selector, or default locale.
+- Target URLs that return 200, remain indexable, and match their canonical URLs.
+- No duplicate language-region code pointing to different URLs.
+- Agreement between HTML, headers, and sitemap annotations when more than one method is used.
+
+Missing self-references, one-directional pairs, invalid codes, blocked or redirected targets, and conflicting annotations can cause pairs or clusters to be ignored.
+
+At scale, `<xhtml:link>` children do not count toward the 50,000 URL sitemap limit, but the 50MB file-size limit can become the bottleneck. Plan roughly 2,000-5,000 URLs per file when each URL carries a full locale set. Focus hreflang on pages that receive wrong-language traffic when complete coverage would be unmanageable. For Bing, supplement hreflang with `<html lang>` and `<meta http-equiv="content-language">`.
+
+### Canonicalization for Multilingual Sites
+
+- Make each locale page self-canonical.
+- Never canonicalize a French page to an English page or otherwise use cross-locale canonicals; this can suppress the non-canonical locale.
+- Include the canonical URL in the hreflang set.
+- Treat canonical signals as stronger than conflicting hreflang annotations.
+- Keep protocol and domain variants consistent across canonicals, hreflang, and sitemaps.
+- Give each paginated locale page its own self-referencing canonical rather than canonicalizing page 2 and later to page 1.
+
+Common mistakes include all locales canonicalizing to English, the canonical URL missing from the hreflang set, protocol mismatch, and a CMS setting deep-page canonicals to the homepage.
+
+### International Sitemaps
+
+- Declare the `xmlns:xhtml` namespace on `<urlset>`.
+- Include `<xhtml:link>` entries for all locales, including the current URL itself, under each `<url>`.
+- Include the `x-default` alternate and use absolute URLs.
+- Reference the sitemap index in Search Console and robots.txt.
+- Split by content type rather than locale so reciprocal locale sets remain together.
+
+**Next.js caveat:** `alternates.languages` does not automatically add a self-referencing `<xhtml:link>` for the `<loc>` URL. Add the current locale explicitly.
+
+### Locale URL Structure
+
+Prefer subdirectories such as `/en/` and `/ar/`. Subdomains and ccTLDs are acceptable; URL parameters such as `?lang=en` are not recommended.
+
+Check for:
+
+- A consistent locale-prefix strategy with distinct URLs for locale variants.
+- A root URL used as `x-default` with a redirect or serving the default locale.
+- No IP- or `Accept-Language`-only content negotiation; Googlebot commonly crawls from US IPs without an `Accept-Language` header.
+- Trailing-slash and case consistency across paths, canonicals, hreflang, and sitemaps.
+- 301 redirects from non-canonical formats to canonical URLs.
+
+Google's International Targeting report in Search Console is deprecated. Use hreflang, content signals, linking patterns, and locale-specific properties instead.
+
+### Content Quality Across Locales
+
+- Translate the title, description, headings, body, and other visible main content, not only navigation or boilerplate.
+- Treat AI translation as a quality and intent question rather than inherently as spam; scaled low-value translations can still violate scaled-content-abuse policies.
+- Do not create locale pages that cannot be genuinely helpful.
+- Do not solve thin locales by applying `noindex` broadly or cross-locale canonicals.
+- Check for near-identical main content and Search Console cases where Google chose a different canonical.
+- Use hreflang only for locales with genuine content and search demand.
+- Localize currency, phone formats, addresses, and other relevant regional signals.
+- Find broken, redirected, blocked, or non-canonical hreflang targets; they waste crawl resources and invalidate annotations.
 
 ---
 

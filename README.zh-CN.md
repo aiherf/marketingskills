@@ -21,34 +21,32 @@ Skills 是 Markdown 文件，用来给 AI Agent 提供特定任务的专业知�
 这些技能会互相引用，并基于共享上下文协同工作。`product-marketing` 是基础技能：其他所有技能都会先读取它，以了解你的产品、受众和定位，然后再开始执行任务。
 
 ```
-                            ┌──────────────────────────────────────┐
-                            │          product-marketing           │
-                            │    (read by all other skills first)  │
-                            └──────────────────┬───────────────────┘
-                                               │
-    ┌──────────────┬─────────────┬─────────────┼─────────────┬──────────────┬──────────────┐
-    ▼              ▼             ▼             ▼             ▼              ▼              ▼
-┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────┐ ┌──────────┐ ┌─────────────┐ ┌───────────┐
-│  SEO &   │ │   CRO    │ │Content & │ │  Paid &    │ │ Growth & │ │  Sales &    │ │ Strategy  │
-│ Content  │ │          │ │   Copy   │ │Measurement │ │Retention │ │    GTM      │ │           │
-├──────────┤ ├──────────┤ ├──────────┤ ├────────────┤ ├──────────┤ ├─────────────┤ ├───────────┤
-│seo-audit │ │cro       │ │copywritng│ │ads         │ │referrals │ │revops       │ │mktg-ideas │
-│ai-seo    │ │signup    │ │copy-edit │ │ad-creative │ │free-tools│ │sales-enable │ │mktg-psych │
-│site-arch │ │onboarding│ │cold-email│ │ab-testing  │ │churn-    │ │launch       │ │customer-  │
-│programm  │ │popups    │ │emails    │ │analytics   │ │ prevent  │ │pricing      │ │ research  │
-│schema    │ │paywalls  │ │social    │ │            │ │community │ │competitors  │ │           │
-│content   │ │          │ │video     │ │            │ │lead-magnt│ │comp-profile │ │           │
-│aso       │ │          │ │image     │ │            │ │co-mktg   │ │directory    │ │           │
-│          │ │          │ │sms       │ │            │ │          │ │             │ │           │
-└────┬─────┘ └────┬─────┘ └────┬─────┘ └─────┬──────┘ └────┬─────┘ └──────┬──────┘ └─────┬─────┘
-     │            │            │              │             │              │              │
-     └────────────┴─────┬──────┴──────────────┴─────────────┴──────────────┴──────────────┘
-                        │
-         Skills cross-reference each other:
-           copywriting ↔ cro ↔ ab-testing
-           revops ↔ sales-enablement ↔ cold-email
-           seo-audit ↔ schema ↔ ai-seo
-           customer-research → copywriting, cro, competitors
+product-marketing（其他技能会先读取）
+|
++-- SEO 与内容
+|   +-- seo-audit, ai-seo, site-architecture, programmatic-seo
+|   +-- schema, content-strategy, aso
++-- 转化
+|   +-- cro, signup, onboarding, popups, paywalls
++-- 内容与传播
+|   +-- copywriting, copy-editing, cold-email, emails
+|   +-- social, video, image, sms
++-- 付费与衡量
+|   +-- ads, ad-creative, ab-testing, analytics
++-- 增长与留存
+|   +-- referrals, free-tools, churn-prevention, community-marketing
+|   +-- lead-magnets, co-marketing
++-- 销售与 GTM
+|   +-- revops, sales-enablement, launch, pricing, competitors
+|   +-- competitor-profiling, directory-submissions
++-- 策略
+    +-- marketing-ideas, marketing-psychology, customer-research
+
+交叉引用：
+  copywriting <-> cro <-> ab-testing
+  revops <-> sales-enablement <-> cold-email
+  seo-audit <-> schema <-> ai-seo
+  customer-research -> copywriting, cro, competitors
 ```
 
 完整依赖关系请查看每个技能中的 **Related Skills** 部分。

@@ -1,0 +1,13 @@
+{
+  "name": "marketing-skills",
+  "private": true,
+  "scripts": {
+    "evals:validate": "node scripts/evals/validate.mjs",
+    "evals:changed": "node scripts/evals/changed-skills.mjs",
+    "evals:model": "node scripts/evals/run-model.mjs",
+    "evals:test": "node --test scripts/evals/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

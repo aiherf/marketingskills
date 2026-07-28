@@ -1,0 +1,85 @@
+name: Model Evals for Changed Skills
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: Base branch used to select changed skills
+        required: true
+        default: main
+        type: string
+      min_case_score:
+        description: Minimum assertion pass ratio for each case
+        required: true
+        default: "0.8"
+        type: string
+      min_skill_score:
+        description: Minimum aggregate assertion pass ratio for each skill
+        required: true
+        default: "0.85"
+        type: string
+      max_failed_cases:
+        description: Maximum below-threshold or errored cases per skill
+        required: true
+        default: "0"
+        type: string
+
+concurrency:
+  group: model-evals-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  model-evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      EVAL_GENERATOR_MODEL: ${{ vars.EVAL_GENERATOR_MODEL }}
+      EVAL_JUDGE_MODEL: ${{ vars.EVAL_JUDGE_MODEL }}
+      INPUT_BASE_REF: ${{ inputs.base_ref }}
+      EVAL_MIN_CASE_SCORE: ${{ inputs.min_case_score }}
+      EVAL_MIN_SKILL_SCORE: ${{ inputs.min_skill_score }}
+      EVAL_MAX_FAILED_CASES: ${{ inputs.max_failed_cases }}
+    steps:
+      - name: Checkout selected revision
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test eval tooling
+        run: npm run evals:test
+
+      - name: Validate all eval files and assertions
+        run: npm run evals:validate
+
+      - name: Run model evals
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$INPUT_BASE_REF" =~ ^[A-Za-z0-9._/-]+$ ]] || [[ "$INPUT_BASE_REF" == -* ]] || [[ "$INPUT_BASE_REF" == *..* ]]; then
+            echo "Invalid base_ref: $INPUT_BASE_REF" >&2
+            exit 2
+          fi
+
+          base_sha=$(git rev-parse --verify --end-of-options "origin/${INPUT_BASE_REF}^{commit}")
+
+          npm run evals:model -- \
+            --changed --base "$base_sha" --head "$GITHUB_SHA" \
+            --output-dir .eval-results/model
+
+      - name: Upload model evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-evals-${{ github.run_id }}
+          path: .eval-results/model/
+          if-no-files-found: warn
+          retention-days: 14

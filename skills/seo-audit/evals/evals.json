@@ -131,6 +131,24 @@
         "May briefly mention FAQ schema benefits"
       ],
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Audit the international SEO setup for our Next.js site. We have English, French, German, Arabic, and Japanese versions, but Google often ranks the English page in other countries. Our hreflang is generated in XML sitemaps.",
+      "expected_output": "Should identify this as an international SEO audit and use the international SEO reference plus the multilingual site-type checklist. Should validate reciprocal and self-referencing hreflang entries, valid language/region codes, x-default, 200/indexable/canonical targets, and agreement between sitemap and any HTML or header annotations. Should verify each locale self-canonicalizes and never cross-locale canonicalizes. Should check the xhtml namespace, absolute URLs, full locale sets, sitemap submission, and the Next.js caveat that alternates.languages must explicitly include the current locale. Should inspect locale URL prefixes, redirects or content negotiation, full translation of titles/headings/body rather than boilerplate only, and localized regional signals. Findings must be evidence-backed and prioritized; unavailable rendered or Search Console checks must be marked not verified.",
+      "assertions": [
+        "Applies the international SEO and multilingual site-type checklists",
+        "Checks reciprocal and self-referencing hreflang",
+        "Checks valid language and region codes plus x-default",
+        "Checks that hreflang targets are 200, indexable, and canonical",
+        "Requires each locale to self-canonicalize and rejects cross-locale canonicals",
+        "Checks sitemap xhtml namespace, absolute URLs, full locale sets, and submission",
+        "Mentions the Next.js self-reference caveat",
+        "Checks consistent locale URL prefixes and avoids IP or Accept-Language-only delivery",
+        "Checks that main content and metadata are fully translated",
+        "Uses evidence-backed prioritized findings and marks unavailable checks not verified"
+      ],
+      "files": []
     }
   ]
 }

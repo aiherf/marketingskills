@@ -69,6 +69,12 @@ skills/your-skill-name/
 3. Keep changes focused and minimal
 4. Update the version in metadata if making significant changes
 
+## Evaluating Skills
+
+Every skill includes deterministic eval metadata validation, plus an optional
+model evaluation for changed skills. See [evals/README.md](evals/README.md) for
+the commands, result contract, failure thresholds, and how to add an eval case.
+
 ## Syncing Release Metadata
 
 The newest release entry in `VERSIONS.md` is the source of truth for the plugin release version. Each skill's `metadata.version` is the source of truth for its individual version.
@@ -101,6 +107,7 @@ fail with an explicit error.
 - [ ] `name` matches directory name
 - [ ] `description` clearly explains when to use the skill
 - [ ] Instructions are clear and actionable
+- [ ] `npm run evals:test` and `npm run evals:validate` pass
 - [ ] Chinese description is present in `.github/data/skill-descriptions.zh-CN.json`
 - [ ] `node .github/scripts/sync-skills.js --check` passes
 - [ ] No sensitive data or credentials

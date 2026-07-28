@@ -1,0 +1,56 @@
+name: Validate Skill Evals
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "evals/**"
+      - "scripts/evals/**"
+      - "package.json"
+      - ".github/workflows/validate-evals.yml"
+      - ".github/workflows/model-evals.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "evals/**"
+      - "scripts/evals/**"
+      - "package.json"
+      - ".github/workflows/validate-evals.yml"
+      - ".github/workflows/model-evals.yml"
+
+concurrency:
+  group: validate-evals-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test eval tooling
+        run: npm run evals:test
+
+      - name: Validate all eval files and assertions
+        run: npm run evals:validate -- --format json --output "$RUNNER_TEMP/eval-static-validation.json"
+
+      - name: Upload static validation result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-static-validation
+          path: ${{ runner.temp }}/eval-static-validation.json
+          if-no-files-found: error
+          retention-days: 14
