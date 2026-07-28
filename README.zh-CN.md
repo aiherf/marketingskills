@@ -55,8 +55,10 @@ Skills 是 Markdown 文件，用来给 AI Agent 提供特定任务的专业知�
 
 ## 可用技能
 
+<!-- 此表由 .github/scripts/sync-skills.js 生成；中文描述请在 .github/data/skill-descriptions.zh-CN.json 中维护。 -->
+<!-- SKILLS:START -->
 | Skill | 说明 |
-|-------|------|
+|-------|----|
 | [ab-testing](skills/ab-testing/) | 规划、设计或实施 A/B 测试与增长实验，或搭建增长实验体系。 |
 | [ad-creative](skills/ad-creative/) | 生成、迭代或批量扩展广告创意，包括标题、描述、主文案和完整广告变体。 |
 | [ads](skills/ads/) | 处理 Google Ads、Meta、LinkedIn、Twitter/X 等付费广告活动。 |
@@ -98,6 +100,7 @@ Skills 是 Markdown 文件，用来给 AI Agent 提供特定任务的专业知�
 | [sms](skills/sms/) | 规划、构建或优化 SMS/MMS 营销，包括欢迎流程和弃购短信。 |
 | [social](skills/social/) | 创建、排期或优化 LinkedIn、Twitter/X、Instagram 等社媒内容。 |
 | [video](skills/video/) | 使用 AI 工具或程序化框架创建、生成或制作视频内容。 |
+<!-- SKILLS:END -->
 
 ## 安装
 

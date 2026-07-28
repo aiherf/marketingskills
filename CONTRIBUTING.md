@@ -37,6 +37,10 @@ Optional frontmatter fields: `license` (default: MIT), `metadata` (author, versi
 - **Name field**: must match directory name exactly
 - **Description**: 1-1024 characters, include trigger phrases
 
+Add a reviewed, human-written Simplified Chinese description under the same
+skill name in `.github/data/skill-descriptions.zh-CN.json`. Do not use an
+unreviewed machine translation as a placeholder.
+
 ### 4. Structure your skill
 
 ```
@@ -65,6 +69,22 @@ skills/your-skill-name/
 3. Keep changes focused and minimal
 4. Update the version in metadata if making significant changes
 
+## Syncing Release Metadata
+
+The newest release entry in `VERSIONS.md` is the source of truth for the plugin release version. Each skill's `metadata.version` is the source of truth for its individual version.
+
+After changing a skill or preparing a release, regenerate the manifests, version table, and README skill lists:
+
+```bash
+node .github/scripts/sync-skills.js
+```
+
+The generator derives names, links, count, and alphabetical order from `skills/`.
+It reads Chinese descriptions from `.github/data/skill-descriptions.zh-CN.json`
+so regeneration does not overwrite reviewed translations. CI runs the generator
+with `--check`; missing or stale translations and uncommitted generated changes
+fail with an explicit error.
+
 ## Submitting Your Contribution
 
 1. Fork the repository
@@ -81,6 +101,8 @@ skills/your-skill-name/
 - [ ] `name` matches directory name
 - [ ] `description` clearly explains when to use the skill
 - [ ] Instructions are clear and actionable
+- [ ] Chinese description is present in `.github/data/skill-descriptions.zh-CN.json`
+- [ ] `node .github/scripts/sync-skills.js --check` passes
 - [ ] No sensitive data or credentials
 - [ ] Follows existing skill patterns in the repo
 
